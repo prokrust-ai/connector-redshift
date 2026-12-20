@@ -1,0 +1,19 @@
+{
+  "apiVersion": "aws.sources.prokrust.ai/v1beta1",
+  "kind": "RedshiftConnection",
+  "metadata": {
+    "name": "retail-redshift"
+  },
+  "spec": {
+    "region": "us-east-1",
+    "roleArn": "arn:aws:iam::123456789012:role/retail-reader",
+    "targetType": "workgroup",
+    "targetName": "analytics-dev",
+    "database": "analytics",
+    "schemas": [
+      "retail"
+    ],
+    "expectedUser": "IAMR:retail-reader",
+    "authMode": "iam"
+  }
+}

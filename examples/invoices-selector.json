@@ -1,0 +1,4 @@
+{
+  "schemaVersion": "v1",
+  "config": { "kind": "table", "schema": "retail", "table": "invoices" }
+}
