@@ -1,0 +1,105 @@
+{
+  "type": "object",
+  "properties": {
+    "region": {
+      "type": "string",
+      "maxLength": 64,
+      "pattern": "^[a-z]{2}(-[a-z]+)+-[0-9]+$"
+    },
+    "roleArn": {
+      "type": "string",
+      "maxLength": 512,
+      "pattern": "^arn:(aws|aws-cn|aws-us-gov):iam::[0-9]{12}:role/[a-zA-Z0-9_+=,.@/-]+$"
+    },
+    "targetType": {
+      "type": "string",
+      "enum": [
+        "cluster",
+        "workgroup"
+      ]
+    },
+    "targetName": {
+      "type": "string",
+      "maxLength": 63,
+      "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$"
+    },
+    "database": {
+      "type": "string",
+      "maxLength": 127,
+      "pattern": "^[a-z_][a-z0-9_]*$"
+    },
+    "schemas": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "maxLength": 127,
+        "pattern": "^[a-z_][a-z0-9_]*$"
+      },
+      "minItems": 1,
+      "maxItems": 32,
+      "uniqueItems": true
+    },
+    "expectedUser": {
+      "type": "string",
+      "maxLength": 128,
+      "pattern": "^[a-zA-Z0-9_:@.+-]+$"
+    },
+    "authMode": {
+      "type": "string",
+      "enum": [
+        "iam",
+        "secretsManager"
+      ]
+    },
+    "secretArn": {
+      "type": "string",
+      "maxLength": 512,
+      "pattern": "^arn:(aws|aws-cn|aws-us-gov):secretsmanager:[a-z0-9-]+:[0-9]{12}:secret:[A-Za-z0-9/_+=.@-]+-[a-zA-Z0-9]{6}$"
+    },
+    "placementTemplateRef": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 63,
+          "pattern": "^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
+        }
+      }
+    }
+  },
+  "required": [
+    "region",
+    "roleArn",
+    "targetType",
+    "targetName",
+    "database",
+    "schemas",
+    "expectedUser",
+    "authMode"
+  ],
+  "additionalProperties": false,
+  "if": {
+    "properties": {
+      "authMode": {
+        "const": "secretsManager"
+      }
+    }
+  },
+  "then": {
+    "required": [
+      "secretArn"
+    ]
+  },
+  "else": {
+    "not": {
+      "required": [
+        "secretArn"
+      ]
+    }
+  }
+}
