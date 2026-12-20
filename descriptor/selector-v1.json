@@ -1,0 +1,46 @@
+{
+  "type": "object",
+  "properties": {
+    "kind": {
+      "type": "string",
+      "enum": [
+        "schema",
+        "table"
+      ]
+    },
+    "schema": {
+      "type": "string",
+      "maxLength": 127,
+      "pattern": "^[a-z_][a-z0-9_]*$"
+    },
+    "table": {
+      "type": "string",
+      "maxLength": 127,
+      "pattern": "^[a-z_][a-z0-9_]*$"
+    }
+  },
+  "required": [
+    "kind",
+    "schema"
+  ],
+  "additionalProperties": false,
+  "if": {
+    "properties": {
+      "kind": {
+        "const": "table"
+      }
+    }
+  },
+  "then": {
+    "required": [
+      "table"
+    ]
+  },
+  "else": {
+    "not": {
+      "required": [
+        "table"
+      ]
+    }
+  }
+}

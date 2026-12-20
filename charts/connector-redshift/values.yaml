@@ -1,0 +1,48 @@
+controllerImage: ""
+runtimeImage: ""
+descriptorDigest: ""
+# Controller Pod settings. Runtime placement uses runtimeNodeSelector and runtimeTolerations.
+imagePullSecrets: []
+nodeSelector: {}
+tolerations: []
+runtimeServiceAccountName: prokrust-connector-runtime
+# Workspace namespace to exact Kubernetes usernames managing this ServiceAccount.
+runtimeServiceAccountManagers: {}
+# Explicit workload-identity token audiences; empty denies node token minting.
+# Node callers remain subject to cluster TokenRequest authorization.
+runtimeTokenAudiences: []
+# Set sts.amazonaws.com here and in runtimeTokenAudiences for all Redshift connections.
+runtimeSourceTokenAudience: ""
+# Deny all connections until an installer binds workspace namespaces to exact specs.
+providerConfig:
+  bindings: []
+# Namespace-local artifact access, separate from any provider source credentials.
+runtimeArtifactCredentialsSecretName: ""
+runtimeArtifactCredentialsProjectionUsername: ""
+runtimeNodeSelector: {}
+runtimeTolerations: []
+# Reconcile only these workspaces. Each entry also creates a RoleBinding.
+workspaceRbacBindings: []
+replicas: 2
+partitionConcurrency: 1
+controlConcurrency: 1
+maxAttemptSeconds: 900
+cleanupGraceSeconds: 30
+protectRuntimeRoots: true
+additionalTrustedUsers:
+  - system:serviceaccount:cert-manager:cert-manager
+egress:
+  - to:
+      - namespaceSelector:
+          matchLabels:
+            kubernetes.io/metadata.name: kube-system
+    ports:
+      - {port: 53, protocol: UDP}
+      - {port: 53, protocol: TCP}
+controllerApiServerEndpoints: []
+controllerResources:
+  requests: {cpu: 50m, memory: 64Mi}
+  limits: {cpu: 500m, memory: 256Mi}
+runtimeResources:
+  requests: {cpu: 100m, memory: 128Mi}
+  limits: {cpu: "2", memory: 1Gi}
